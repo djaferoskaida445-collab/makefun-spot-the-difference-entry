@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Difference — Meadow to Starlight</title>
+<meta name="description" content="A spot-the-difference game: five procedural scenes, seeded changes, hints, hearts and a timer. Plays offline from static files.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="title-block">
+      <h1>Spot the Difference</h1>
+      <p class="subtitle">Meadow to Starlight · five scenes, find every change</p>
+    </div>
+    <div class="hud" role="status" aria-live="polite">
+      <div class="hud-item"><span class="hud-label">Level</span><span id="hud-level">1 / 5</span></div>
+      <div class="hud-item remaining"><span class="hud-label">Remaining</span><span id="hud-remaining">5</span></div>
+      <div class="hud-item"><span class="hud-label">Found</span><span id="hud-found">0 / 5</span></div>
+      <div class="hud-item"><span class="hud-label">Time</span><span id="hud-time">2:00</span></div>
+      <div class="hud-item"><span class="hud-label">Score</span><span id="hud-score">0</span></div>
+      <div class="hud-item"><span class="hud-label">Hearts</span><span id="hud-hearts">♥♥♥♥♥</span></div>
+    </div>
+  </header>
+
+  <p class="scene-line"><span id="scene-name">Level 1 · Meadow Morning</span>
+    <span id="message" class="message" role="status" aria-live="polite">Click a difference on either picture.</span></p>
+
+  <section class="boards" aria-label="Two pictures to compare">
+    <figure class="board">
+      <canvas id="canvas-left" width="640" height="480" tabindex="0"
+        aria-label="Original picture. Click a difference, or use arrow keys and Enter."></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="board">
+      <canvas id="canvas-right" width="640" height="480" tabindex="0"
+        aria-label="Changed picture. Click a difference, or use arrow keys and Enter."></canvas>
+      <figcaption>Changed</figcaption>
+    </figure>
+  </section>
+
+  <div class="controls">
+    <button id="btn-hint" type="button">Hint (−75 pts)</button>
+    <button id="btn-restart" type="button">Restart level</button>
+    <button id="btn-new" type="button">New game</button>
+    <span class="howto">Mouse / touch, or arrow keys + Enter. Wrong click: −25 pts and one heart.</span>
+  </div>
+
+  <div id="overlay" class="overlay" hidden>
+    <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <h2 id="overlay-title">Level complete</h2>
+      <p id="overlay-text"></p>
+      <button id="btn-overlay" type="button">Continue</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
